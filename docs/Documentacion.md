@@ -62,6 +62,16 @@ y en powershell seria `main.ps1` usa dot-sourcing con `$PSScriptRoot`:
 
 Ambos mecanismos son estándar en sus respectivas plataformas y no dependen del directorio de trabajo actual.
 
+### Ejecución en Windows
+
+Desde la raíz del repositorio, se inicia el menú de PowerShell con:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\pwsh\main.ps1
+```
+
+La opción 1 consulta las cuentas locales con `Get-LocalUser`, la opción 2 enumera volúmenes con `Get-Volume` y la opción 3 acepta una letra de unidad (por ejemplo, `C:`), un punto de montaje o una ruta de directorio. La búsqueda de archivos incluye subdirectorios y muestra tamaño en bytes y ruta completa. La disponibilidad de `Get-LocalUser` y `Get-Volume` depende de los módulos de Windows que proporcionan esos cmdlets.
+
 ## 3. Funcionalidades
 
 ### Opción 1 — Usuarios y último login
