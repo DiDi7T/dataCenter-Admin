@@ -1,6 +1,6 @@
 # dataCenter-Admin
 
-Proyecto final de Sistemas Operacionales — Universidad Icesi.
+Proyecto final de Sistemas Operativos — Universidad Icesi.
 
 El proyecto está compuesto por dos herramientas de administración de sistemas: una desarrollada en Bash para Linux y otra en PowerShell para Windows. Ambas ofrecen un menú interactivo para consultar usuarios, almacenamiento y memoria, así como realizar copias de seguridad en dispositivos USB.
 
