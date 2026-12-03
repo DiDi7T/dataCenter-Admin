@@ -1,4 +1,11 @@
-﻿function Mostrar-ArchivosMasGrandes {
+﻿# ============================================================
+# Mostrar-ArchivosMasGrandes
+# Busca y ordena los archivos de un filesystem o directorio
+# para mostrar los diez archivos de mayor tamano.
+# Input:  ruta de un directorio o letra de unidad
+# Output: nombre, tamano en bytes y ruta completa
+# ============================================================
+function Mostrar-ArchivosMasGrandes {
     $entrada = Read-Host "Ingrese el filesystem o directorio"
 
     if ([string]::IsNullOrWhiteSpace($entrada)) {

@@ -1,4 +1,10 @@
-
+# ============================================================
+# Realizar-Backup
+# Detecta las unidades USB y realiza una copia de seguridad
+# de un directorio junto con su catalogo de archivos.
+# Input:  directorio de origen y letra de la unidad USB
+# Output: copia de seguridad y archivo catalogo.txt
+# ============================================================
 function Realizar-Backup {
     Write-Host ""
     Write-Host "===== Copia de seguridad ====="

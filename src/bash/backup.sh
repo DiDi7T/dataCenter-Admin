@@ -1,4 +1,12 @@
+#!/usr/bin/env bash
 
+# ============================================================
+# realizar_backup()
+# Copia un directorio a una memoria USB y genera un catalogo
+# con las rutas y fechas de modificacion de los archivos.
+# Input:  directorio de origen y punto de montaje de la USB
+# Output: copia de seguridad y archivo catalogo.txt
+# ============================================================
 realizar_backup() {
     local origen usb dispositivo destino
 
