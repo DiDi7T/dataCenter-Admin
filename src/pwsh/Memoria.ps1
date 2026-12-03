@@ -1,4 +1,10 @@
-
+# ============================================================
+# Mostrar-Memoria
+# Consulta la memoria RAM y los archivos de paginacion
+# del sistema mediante Get-CimInstance.
+# Input:  ninguno
+# Output: memoria libre y swap en uso en bytes y porcentaje
+# ============================================================
 function Mostrar-Memoria {
     try {
         $sistema = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop

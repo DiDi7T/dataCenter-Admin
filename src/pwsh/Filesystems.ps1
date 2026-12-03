@@ -1,4 +1,11 @@
-﻿function Mostrar-Filesystems {
+﻿# ============================================================
+# Mostrar-Filesystems
+# Obtiene los volumenes del sistema mediante Get-Volume,
+# incluyendo su capacidad total y espacio disponible.
+# Input:  ninguno
+# Output: tabla de volumenes con sus tamanos en bytes
+# ============================================================
+function Mostrar-Filesystems {
     try {
         $volumenes = @(Get-Volume -ErrorAction Stop)
     }

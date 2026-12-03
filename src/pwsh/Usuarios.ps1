@@ -1,4 +1,11 @@
-﻿function Mostrar-Usuarios {
+﻿# ============================================================
+# Mostrar-Usuarios
+# Muestra los usuarios locales del sistema y la fecha
+# de su ultimo inicio de sesion mediante Get-LocalUser.
+# Input:  ninguno
+# Output: tabla con los usuarios y su ultimo login
+# ============================================================
+function Mostrar-Usuarios {
     try {
         $usuarios = @(Get-LocalUser -ErrorAction Stop | Sort-Object -Property Name)
     }

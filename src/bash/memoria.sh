@@ -1,3 +1,12 @@
+#!/usr/bin/env bash
+
+# ============================================================
+# mostrar_memoria()
+# Muestra la memoria RAM libre y el espacio de swap utilizado.
+# Utiliza free y awk para obtener y procesar los datos.
+# Input:  ninguno
+# Output: memoria y swap en bytes y porcentaje
+# ============================================================
 
 mostrar_memoria() {
     echo ""
