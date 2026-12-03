@@ -1,16 +1,19 @@
-# Documento de diseño — dataCenter-Admin
+# Documento de Diseño
 
 ## 1. Descripción general
 
-El proyecto implementa dos herramientas de línea de comandos para facilitar las labores del administrador de un data center. Una está desarrollada en Bash para Linux y la otra en PowerShell para Windows. Ambas ofrecen cinco funcionalidades equivalentes mediante un menú interactivo, utilizando las herramientas propias de cada sistema operativo.
+dataCenter-Admin es un conjunto de dos herramientas de administración de data centers. Este proyecto pretende desarrollar el enunciado del proyecto final de la materia Sistemas Operativos. Cada herramienta expone un menú interactivo con cinco funcionalidades orientadas a la gestión cotidiana de un data center.
 
-El objetivo es consultar información de usuarios, sistemas de archivos y memoria, localizar archivos de gran tamaño y realizar copias de seguridad en dispositivos USB con un catálogo de los archivos respaldados.
+Las dos herramientas son funcionalmente equivalentes pero independientes entre sí:
+
+- **main.sh** — implementación en Bash, orientada a servidores Linux.
+- **main.ps1** — implementación en PowerShell, orientada a servidores Windows.
 
 ## 2. Arquitectura y estructura de archivos
 
-Se adoptó una arquitectura modular: cada funcionalidad reside en un archivo independiente y los menús principales coordinan su ejecución. Esta separación permite localizar fácilmente la implementación de cada opción, mantener los módulos por separado y reutilizar sus funciones sin duplicar el código del menú.
+Para este proyecto, al igual que en el de Bash, decidimos que las funcionalidades fueran modulares, pensando en los principios que hemos aprendido en la carrera sobre la modularidad y en que los sistemas pueden escalar. Al consultar a la IA, se sugirió que para este proyecto no era necesario; sin embargo, pensamos que de esta manera sería más ordenado y nos permitiría trabajar mejor en equipo, reduciendo los conflictos en el desarrollo. La estructura del proyecto es la siguiente:
 
-```text
+```
 dataCenter-Admin/
 ├── docs/
 │   ├── Proyecto final.pdf
@@ -33,9 +36,14 @@ dataCenter-Admin/
 └── README.md
 ```
 
-### `src/bash/main.sh`
+Cada opción del menú vive en su propio archivo en lugar de concentrar todo en un único script.
+Como se explicó anteriormente, esto es así para procurar:
 
-Es el punto de entrada de la aplicación en Linux. Obtiene la ubicación del propio script mediante `BASH_SOURCE[0]` y carga los módulos usando `source`. De esta forma, las funciones quedan disponibles en la misma sesión de Bash y no se depende del directorio de trabajo para localizar los módulos.
+- **Distribución del trabajo en equipo**: cada integrante trabaja en su módulo sin generar conflictos de merge en Git.
+- **Separación de responsabilidades**: una función de backup no tiene por qué estar en el mismo contexto que una función de memoria.
+- **Mantenibilidad**: si hay que corregir la opción 3, el archivo relevante es evidente.
+
+En Bash, `main.sh` carga los módulos con `source` usando una ruta calculada dinámicamente para que el script funcione independientemente del directorio desde el que se ejecute:
 
 ```bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -46,11 +54,7 @@ source "$SCRIPT_DIR/memoria.sh"
 source "$SCRIPT_DIR/backup.sh"
 ```
 
-El menú se ejecuta dentro de un ciclo `while true`. La instrucción `read` recibe la opción del usuario y `case` determina qué función llamar. La opción `0` termina la ejecución con `exit 0`; una opción desconocida muestra un mensaje de error.
-
-### `src/pwsh/main.ps1`
-
-Es el punto de entrada de la aplicación en Windows. Utiliza dot-sourcing para cargar los módulos y `$PSScriptRoot` para obtener la ubicación del script principal.
+En PowerShell, `main.ps1` usa dot-sourcing con `$PSScriptRoot`:
 
 ```powershell
 . "$PSScriptRoot\Usuarios.ps1"
@@ -60,37 +64,11 @@ Es el punto de entrada de la aplicación en Windows. Utiliza dot-sourcing para c
 . "$PSScriptRoot\Backup.ps1"
 ```
 
-El menú utiliza un ciclo `do while`, recibe la opción mediante `Read-Host` y selecciona la función con `switch`. El ciclo finaliza cuando el usuario selecciona `0`. Las opciones inválidas se notifican mediante un mensaje.
-
-### Flujo de ejecución
-
-```text
-Inicio de la aplicación
-        |
-Carga de los cinco módulos
-        |
-Presentación del menú <---------------------+
-        |                                   |
-Lectura de la opción                        |
-        |                                   |
-Opciones 1 a 5 -> Ejecución de la función --+
-Opción inválida -> Mensaje de error --------+
-Opción 0 -> Fin
-```
-
-Los módulos definen funciones y no despliegan menús propios. Por ello, al cargarlos no se realiza automáticamente una consulta ni una copia de seguridad: solo se ejecuta la función asociada a la opción seleccionada. Las opciones 1, 2 y 4 consultan el sistema sin pedir parámetros; las opciones 3 y 5 solicitan los datos necesarios de manera interactiva. Bash utiliza texto y tuberías para procesar resultados; PowerShell combina cmdlets y objetos con propiedades que permiten consultar y organizar la información antes de imprimirla.
-
-### Correspondencia entre módulos
-
-| Opción | Archivo y función en Bash | Archivo y función en PowerShell |
-| --- | --- | --- |
-| 1 | `usuarios.sh` — `mostrar_usuarios` | `Usuarios.ps1` — `Mostrar-Usuarios` |
-| 2 | `filesystems.sh` — `mostrar_filesystems` | `Filesystems.ps1` — `Mostrar-Filesystems` |
-| 3 | `archivos_grandes.sh` — `mostrar_archivos_grandes` | `ArchivosMasGrandes.ps1` — `Mostrar-ArchivosMasGrandes` |
-| 4 | `memoria.sh` — `mostrar_memoria` | `Memoria.ps1` — `Mostrar-Memoria` |
-| 5 | `backup.sh` — `realizar_backup` | `Backup.ps1` — `Realizar-Backup` |
+Ambos mecanismos son estándar en sus respectivas plataformas y no dependen del directorio de trabajo actual.
 
 ## 3. Funcionalidades
+
+Los archivos principales controlan el menú. En Bash, `main.sh` utiliza un ciclo `while`, lee la opción con `read` y llama a la función correspondiente mediante `case`. En PowerShell, `main.ps1` utiliza `do while`, `Read-Host` y `switch`. La opción 0 finaliza el programa y las opciones inválidas muestran un mensaje. Los módulos solo definen funciones; cargar un archivo no ejecuta automáticamente su funcionalidad.
 
 ### Opción 1 — Usuarios y último login
 
