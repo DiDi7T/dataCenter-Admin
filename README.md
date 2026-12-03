@@ -229,3 +229,15 @@ En una máquina virtual, la USB debe estar conectada directamente al sistema inv
 - La RAM libre en Linux corresponde a la columna `free`, no a `available`. Si no hay swap configurado, se muestra un porcentaje de uso de cero como convención de presentación.
 - El backup no formatea la USB. Si la copia o la generación del catálogo falla, puede quedar una carpeta parcial. No debe considerarse un respaldo completo en ese caso.
 - Las fechas del catálogo se leen de los archivos de destino; la precisión puede depender del sistema de archivos de la USB.
+
+## 6. Uso de inteligencia artificial
+
+Durante el desarrollo del proyecto utilizamos herramientas de inteligencia artificial como ChatGPT y Claude para apoyar algunas actividades, principalmente:
+
+- Consulta y explicación de comandos de Bash y PowerShell.
+- Generación, revisión y ajuste de código para las funcionalidades.
+- Resolución de dudas y corrección de errores durante el desarrollo.
+- Orientación para realizar pruebas en Linux y Windows.
+- Apoyo en la redacción y revisión de la documentación.
+
+Como equipo guiamos el desarrollo del proyecto, tomamos las decisiones sobre su implementación y revisamos el código generado con ayuda de estas herramientas para ajustarlo a lo que necesitábamos.
